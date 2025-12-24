@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubez Digital - Instagram Carousels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: #0a0e1a;
+            color: #ffffff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #8b92a7;
+            font-size: 20px;
+            margin-bottom: 50px;
+        }
+
+        .post-section {
+            margin-bottom: 80px;
+        }
+
+        .post-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            padding-left: 20px;
+            border-left: 4px solid #0066ff;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.4s ease-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(145deg, #0d1322, #141b2e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #0066ff, #00d4ff);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .slide-content {
+            text-align: center;
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+        }
+
+        .heading {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-transform: none;
+        }
+
+        .body-text {
+            font-size: 22px;
+            line-height: 1.6;
+            color: #b8bfd0;
+            font-weight: 400;
+        }
+
+        .visual-element {
+            margin: 40px 0;
+        }
+
+        .icon-group {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .icon-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-radius: 16px;
+            flex: 1;
+            min-width: 180px;
+            max-width: 220px;
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .process-steps {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            background: rgba(0, 212, 255, 0.08);
+            padding: 20px 35px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            font-size: 20px;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+
+        .arrow {
+            color: #0066ff;
+            font-size: 24px;
+        }
+
+        .cta-slide {
+            background: linear-gradient(145deg, #001a2e, #002847);
+        }
+
+        .cta-slide .heading {
+            color: #00d4ff;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            color: #ffffff;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 30px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .comparison-box {
+            padding: 30px;
+            border-radius: 16px;
+            border: 3px solid;
+        }
+
+        .before-box {
+            border-color: #ff4444;
+            background: rgba(255, 68, 68, 0.05);
+        }
+
+        .after-box {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .label {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .before-box .label {
+            color: #ff4444;
+        }
+
+        .after-box .label {
+            color: #00d4ff;
+        }
+
+        .comparison-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #b8bfd0;
+        }
+
+        .list-items {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 25px;
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+        }
+
+        .number-badge {
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .list-text {
+            flex: 1;
+            padding-top: 5px;
+        }
+
+        .list-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .list-body {
+            font-size: 18px;
+            color: #b8bfd0;
+            line-height: 1.6;
+        }
+
+        .nav-buttons {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.2);
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 50%;
+            color: #00d4ff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all;
+            transition: all 0.2s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 212, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: rgba(10, 14, 26, 0.8);
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            background: #00d4ff;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .download-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 40px;
+            }
+
+            .heading {
+                font-size: 40px;
+            }
+
+            .body-text {
+                font-size: 18px;
+            }
+
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+
+            .icon-item {
+                min-width: 140px;
+            }
+
+            .process-steps {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dubez Digital</h1>
+        <p class="tagline">Instagram Carousel Designs</p>
+
+        <!-- POST 1 -->
+        <div class="post-section">
+            <h2 class="post-title">Post 1: Meet Dubez Digital</h2>
+            <div class="carousel-container">
+                <div class="carousel-wrapper" id="carousel1">
+                    <!-- Slide 1 -->
+                    <div class="slide">
+                        <div class="slide-number">1/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Meet Dubez Digital</h2>
+                            <p class="body-text">A modern Web & AI Studio creating sharp websites, clean interfaces and smart automations for growing brands.</p>
+                            <div class="visual-element">
+                                <div class="icon-group">
+                                    <div class="icon-item">
+                                        <div class="icon">💻</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">🎨</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">🤖</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <div class="slide-number">2/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Who we are</h2>
+                            <p class="body-text">A small studio combining web design, development, UI/UX and AI to make your business look and work better.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <div class="slide-number">3/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">What we do</h2>
+                            <p class="body-text">We build modern websites, dashboards and UI, then boost them with AI-powered workflows.</p>
+                            <div class="visual-element">
+                                <div class="icon-group">
+                                    <div class="icon-item">
+                                        <div class="icon">🌐</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Websites</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">📊</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Dashboards</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">⚡</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">AI Workflows</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <div class="slide-number">4/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Who we help</h2>
+                            <p class="body-text">We help small businesses and startups that need professional, fast, conversion-focused websites.</p>
+                            <div class="visual-element">
+                                <div class="icon-group">
+                                    <div class="icon-item">
+                                        <div class="icon">🏢</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Small Business</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">🚀</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Startups</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="slide">
+                        <div class="slide-number">5/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Our 3-step process</h2>
+                            <p class="body-text">Discover → Design → Launch. We handle strategy, UX/UI, development and go-live for you.</p>
+                            <div class="visual-element">
+                                <div class="process-steps">
+                                    <div class="step">Discover</div>
+                                    <div class="arrow">→</div>
+                                    <div class="step">Design</div>
+                                    <div class="arrow">→</div>
+                                    <div class="step">Launch</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 6 -->
+                    <div class="slide cta-slide">
+                        <div class="slide-number">6/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Ready to upgrade your site?</h2>
+                            <p class="body-text">DM "START" for a free website review and 1–2 quick wins tailored to your business.</p>
+                            <div class="cta-button">DM "START"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="navigate('carousel1', -1)">‹</button>
+                    <button class="nav-btn" onclick="navigate('carousel1', 1)">›</button>
+                </div>
+
+                <div class="slide-indicators" id="indicators1"></div>
+            </div>
+        </div>
+
+        <!-- POST 2 -->
+        <div class="post-section">
+            <h2 class="post-title">Post 2: Homepage Redesign Example</h2>
+            <div class="carousel-container">
+                <div class="carousel-wrapper" id="carousel2">
+                    <!-- Slide 1 -->
+                    <div class="slide">
+                        <div class="slide-number">1/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">From basic to modern</h2>
+                            <p class="body-text">See how a homepage redesign can turn a weak website into a client-generating asset.</p>
+                            <div class="visual-element">
+                                <div class="before-after">
+                                    <div class="comparison-box before-box">
+                                        <div class="label">Before</div>
+                                        <div style="font-size: 32px; opacity: 0.3;">📄</div>
+                                    </div>
+                                    <div class="comparison-box after-box">
+                                        <div class="label">After</div>
+                                        <div style="font-size: 32px;">✨</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <div class="slide-number">2/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Before: cluttered and unclear</h2>
+                            <p class="body-text">Confusing layout, small text, weak images and no clear CTA. Visitors don't know what to do.</p>
+                            <div class="visual-element">
+                                <div class="list-items">
+                                    <div style="padding: 20px; background: rgba(255, 68, 68, 0.1); border-left: 4px solid #ff4444; border-radius: 8px;">
+                                        <div style="color: #ff4444; font-size: 16px; margin-bottom: 8px; font-weight: 600;">❌ Confusing layout</div>
+                                    </div>
+                                    <div style="padding: 20px; background: rgba(255, 68, 68, 0.1); border-left: 4px solid #ff4444; border-radius: 8px;">
+                                        <div style="color: #ff4444; font-size: 16px; margin-bottom: 8px; font-weight: 600;">❌ Small text</div>
+                                    </div>
+                                    <div style="padding: 20px; background: rgba(255, 68, 68, 0.1); border-left: 4px solid #ff4444; border-radius: 8px;">
+                                        <div style="color: #ff4444; font-size: 16px; margin-bottom: 8px; font-weight: 600;">❌ No clear CTA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <div class="slide-number">3/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">What we improved</h2>
+                            <p class="body-text">We simplified layout, improved typography, highlighted the offer and designed one clear primary CTA.</p>
+                            <div class="visual-element">
+                                <div class="list-items">
+                                    <div style="padding: 20px; background: rgba(0, 212, 255, 0.1); border-left: 4px solid #00d4ff; border-radius: 8px;">
+                                        <div style="color: #00d4ff; font-size: 16px; margin-bottom: 8px; font-weight: 600;">✓ Simplified layout</div>
+                                    </div>
+                                    <div style="padding: 20px; background: rgba(0, 212, 255, 0.1); border-left: 4px solid #00d4ff; border-radius: 8px;">
+                                        <div style="color: #00d4ff; font-size: 16px; margin-bottom: 8px; font-weight: 600;">✓ Improved typography</div>
+                                    </div>
+                                    <div style="padding: 20px; background: rgba(0, 212, 255, 0.1); border-left: 4px solid #00d4ff; border-radius: 8px;">
+                                        <div style="color: #00d4ff; font-size: 16px; margin-bottom: 8px; font-weight: 600;">✓ Clear primary CTA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <div class="slide-number">4/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Mobile matters</h2>
+                            <p class="body-text">The new homepage is mobile-first, so it looks sharp and converts on every device.</p>
+                            <div class="visual-element">
+                                <div class="icon-group">
+                                    <div class="icon-item">
+                                        <div class="icon">📱</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Mobile</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">💻</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Desktop</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">⌚</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Tablet</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="slide">
+                        <div class="slide-number">5/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Results you can expect</h2>
+                            <p class="body-text">Expect more trust, longer visits and more people clicking to call, book or buy.</p>
+                            <div class="visual-element">
+                                <div class="icon-group">
+                                    <div class="icon-item">
+                                        <div class="icon">💎</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">More Trust</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">⏱️</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Longer Visits</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">🎯</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">More Clicks</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 6 -->
+                    <div class="slide cta-slide">
+                        <div class="slide-number">6/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Want a redesign like this?</h2>
+                            <p class="body-text">DM "REDESIGN" and let Dubez Digital refresh your homepage so it finally matches your brand.</p>
+                            <div class="cta-button">DM "REDESIGN"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="navigate('carousel2', -1)">‹</button>
+                    <button class="nav-btn" onclick="navigate('carousel2', 1)">›</button>
+                </div>
+
+                <div class="slide-indicators" id="indicators2"></div>
+            </div>
+        </div>
+
+        <!-- POST 3 -->
+        <div class="post-section">
+            <h2 class="post-title">Post 3: 3 Ways You Lose Clients</h2>
+            <div class="carousel-container">
+                <div class="carousel-wrapper" id="carousel3">
+                    <!-- Slide 1 -->
+                    <div class="slide">
+                        <div class="slide-number">1/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">3 ways you lose clients</h2>
+                            <p class="body-text">If your website has these problems, visitors leave before they ever contact you.</p>
+                            <div class="visual-element">
+                                <div style="display: flex; gap: 20px; justify-content: center;">
+                                    <div class="number-badge" style="width: 60px; height: 60px; font-size: 28px;">1</div>
+                                    <div class="number-badge" style="width: 60px; height: 60px; font-size: 28px;">2</div>
+                                    <div class="number-badge" style="width: 60px; height: 60px; font-size: 28px;">3</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <div class="slide-number">2/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <div class="list-item" style="flex-direction: column; align-items: center; text-align: center; max-width: 700px;">
+                                <div class="number-badge" style="width: 50px; height: 50px; font-size: 24px;">1</div>
+                                <div class="list-text">
+                                    <h3 class="list-heading">Slow and not mobile-friendly</h3>
+                                    <p class="list-body">Slow loading and broken mobile layouts make people bounce. They won't wait; they'll pick a competitor.</p>
+                                </div>
+                            </div>
+                            <div class="visual-element">
+                                <div style="font-size: 48px; opacity: 0.5;">🐌</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <div class="slide-number">3/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <div class="list-item" style="flex-direction: column; align-items: center; text-align: center; max-width: 700px;">
+                                <div class="number-badge" style="width: 50px; height: 50px; font-size: 24px;">2</div>
+                                <div class="list-text">
+                                    <h3 class="list-heading">Confusing layout, no CTA</h3>
+                                    <p class="list-body">If visitors can't see what you offer or where to click, they'll close the tab in seconds.</p>
+                                </div>
+                            </div>
+                            <div class="visual-element">
+                                <div style="font-size: 48px; opacity: 0.5;">❓</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <div class="slide-number">4/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <div class="list-item" style="flex-direction: column; align-items: center; text-align: center; max-width: 700px;">
+                                <div class="number-badge" style="width: 50px; height: 50px; font-size: 24px;">3</div>
+                                <div class="list-text">
+                                    <h3 class="list-heading">No trust or proof</h3>
+                                    <p class="list-body">No reviews, logos or case studies? People doubt you and choose a business that looks more established.</p>
+                                </div>
+                            </div>
+                            <div class="visual-element">
+                                <div style="font-size: 48px; opacity: 0.5;">⭐</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="slide">
+                        <div class="slide-number">5/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">How Dubez Digital fixes this</h2>
+                            <p class="body-text">We build fast, mobile-first sites with clear CTAs and trust sections showing reviews, results and real clients.</p>
+                            <div class="visual-element">
+                                <div class="icon-group">
+                                    <div class="icon-item">
+                                        <div class="icon">⚡</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Fast</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">📱</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Mobile-First</div>
+                                    </div>
+                                    <div class="icon-item">
+                                        <div class="icon">🎯</div>
+                                        <div style="font-size: 14px; color: #00d4ff; margin-top: 10px; font-weight: 600;">Clear CTAs</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 6 -->
+                    <div class="slide cta-slide">
+                        <div class="slide-number">6/6</div>
+                        <div class="slide-content">
+                            <div class="logo">DUBEZ DIGITAL</div>
+                            <h2 class="heading">Want a quick website audit?</h2>
+                            <p class="body-text">Comment or DM "AUDIT" and we'll share one free tip to improve your homepage this week.</p>
+                            <div class="cta-button">DM "AUDIT"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="navigate('carousel3', -1)">‹</button>
+                    <button class="nav-btn" onclick="navigate('carousel3', 1)">›</button>
+                </div>
+
+                <div class="slide-indicators" id="indicators3"></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px; padding: 40px; background: rgba(0, 212, 255, 0.05); border-radius: 20px; border: 2px solid rgba(0, 212, 255, 0.2);">
+            <h3 style="font-size: 24px; margin-bottom: 15px; color: #00d4ff;">Dubez Digital</h3>
+            <p style="color: #8b92a7; font-size: 18px;">Web & AI Studio</p>
+            <p style="color: #b8bfd0; margin-top: 20px;">Navigate through each carousel to preview all slides.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize carousels
+        const carousels = {
+            carousel1: { current: 0, total: 6 },
+            carousel2: { current: 0, total: 6 },
+            carousel3: { current: 0, total: 6 }
+        };
+
+        // Initialize indicators
+        function initIndicators(carouselId, total) {
+            const container = document.getElementById('indicators' + carouselId.slice(-1));
+            container.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator' + (i === 0 ? ' active' : '');
+                indicator.onclick = () => goToSlide(carouselId, i);
+                container.appendChild(indicator);
+            }
+        }
+
+        // Navigate carousel
+        function navigate(carouselId, direction) {
+            const carousel = carousels[carouselId];
+            const newIndex = carousel.current + direction;
+
+            if (newIndex >= 0 && newIndex < carousel.total) {
+                goToSlide(carouselId, newIndex);
+            }
+        }
+
+        // Go to specific slide
+        function goToSlide(carouselId, index) {
+            const carousel = carousels[carouselId];
+            carousel.current = index;
+
+            const wrapper = document.getElementById(carouselId);
+            wrapper.style.transform = `translateX(-${index * 100}%)`;
+
+            // Update indicators
+            const indicators = document.querySelectorAll(`#indicators${carouselId.slice(-1)} .indicator`);
+            indicators.forEach((ind, i) => {
+                ind.classList.toggle('active', i === index);
+            });
+        }
+
+        // Initialize all carousels
+        initIndicators('carousel1', 6);
+        initIndicators('carousel2', 6);
+        initIndicators('carousel3', 6);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                navigate('carousel1', -1);
+                navigate('carousel2', -1);
+                navigate('carousel3', -1);
+            } else if (e.key === 'ArrowRight') {
+                navigate('carousel1', 1);
+                navigate('carousel2', 1);
+                navigate('carousel3', 1);
+            }
+        });
+
+        // Touch support for mobile
+        document.querySelectorAll('.carousel-wrapper').forEach(carousel => {
+            let startX = 0;
+            let currentX = 0;
+
+            carousel.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+
+            carousel.addEventListener('touchmove', (e) => {
+                currentX = e.touches[0].clientX;
+            });
+
+            carousel.addEventListener('touchend', () => {
+                const diff = startX - currentX;
+                if (Math.abs(diff) > 50) {
+                    const direction = diff > 0 ? 1 : -1;
+                    navigate(carousel.id, direction);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
